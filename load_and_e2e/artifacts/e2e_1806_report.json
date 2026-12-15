@@ -1,0 +1,26 @@
+{
+  "base_url": "http://127.0.0.1:28060",
+  "checks": [
+    {
+      "name": "ac6_personal_watermark_visible",
+      "passed": true
+    },
+    {
+      "name": "ac5_default_masked_phones",
+      "passed": true
+    },
+    {
+      "name": "ac5_ephemeral_detokenize_zero_browser_cache",
+      "passed": true
+    },
+    {
+      "name": "ac5_mandatory_reason_reject",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "workbench_1440px_watermark.png",
+    "workbench_drawer_1440px.png"
+  ],
+  "passed": true
+}

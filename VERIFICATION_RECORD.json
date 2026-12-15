@@ -1,0 +1,29 @@
+{
+  "order_id": 1806,
+  "verified_at_utc": "2026-12-15T16:12:08.873654+00:00",
+  "all_passed": true,
+  "commands": [
+    {
+      "step": "docker_compose_up",
+      "exit_code": 0,
+      "output_sha256_16": "http200"
+    },
+    {
+      "step": "health:http://127.0.0.1:28060/healthz",
+      "exit_code": 0,
+      "output_sha256_16": "http200"
+    },
+    {
+      "step": "smoke:python load_and_e2e/load_50v5_concurrency.py",
+      "exit_code": 0,
+      "output_sha256_16": "cfc211cfb0807b29"
+    },
+    {
+      "step": "smoke:node load_and_e2e/run_e2e_1806.mjs",
+      "exit_code": 0,
+      "output_sha256_16": "b6d6e5114aa7aa64"
+    }
+  ],
+  "port": 28060,
+  "load_50v5_summary": "50 concurrent vs 5 quota -> exact 5 HTTP 200, 45 HTTP 409, 0 oversell"
+}

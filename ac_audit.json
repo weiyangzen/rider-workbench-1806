@@ -1,0 +1,71 @@
+{
+  "order_id": 1806,
+  "service": "rider-workbench-service",
+  "contract_version": "SIC-v1",
+  "criteria": [
+    {
+      "ac_id": "AC-0",
+      "title": "docker compose up 一键启动 PG16 + Redis + FastAPI + AntD 5 工作台",
+      "status": "PASS",
+      "symbol": "deploy/docker-compose.yml + deploy/Dockerfile",
+      "command": "docker compose up --build -d && curl -fsS http://127.0.0.1:28060/healthz",
+      "evidence": "VERIFICATION_RECORD.json live PG16 + 2-worker FastAPI + Nginx verified"
+    },
+    {
+      "ac_id": "AC-1",
+      "title": "批量导入 100 合成线索自动去重并轮询分配",
+      "status": "PASS",
+      "symbol": "backend_fastapi/repository.py::WorkbenchRepository.import_leads",
+      "command": "pytest -v backend_fastapi/test_rider_1806.py -k test_ac1",
+      "evidence": "100 received -> 90 unique inserted + 10 deduplicated by phone token"
+    },
+    {
+      "ac_id": "AC-2",
+      "title": "候选人状态机单测 100% 覆盖全部状态对",
+      "status": "PASS",
+      "symbol": "backend_fastapi/test_rider_1806.py::test_ac2_exhaustive_100pct_candidate_state_pairs",
+      "command": "pytest -v backend_fastapi/test_rider_1806.py -k test_ac2",
+      "evidence": "All 64/64 (8x8) state transitions verified against SIC-v1 StateMachineSpec"
+    },
+    {
+      "ac_id": "AC-3",
+      "title": "50 并发抢同站最后 5 名额恰好成功 5 个零超卖（压测脚本随仓）",
+      "status": "PASS",
+      "symbol": "backend_fastapi/repository.py::book_station_atomic + load_and_e2e/load_50v5_concurrency.py",
+      "command": "python load_and_e2e/load_50v5_concurrency.py",
+      "evidence": "Live 2-worker PG16 SELECT FOR UPDATE stress test: success_200=5, conflict_409=45, oversell=0"
+    },
+    {
+      "ac_id": "AC-4",
+      "title": "状态变更落 Outbox + HMAC-SHA256 幂等签名事件",
+      "status": "PASS",
+      "symbol": "backend_fastapi/repository.py::_emit_outbox_locked",
+      "command": "pytest -v backend_fastapi/test_rider_1806.py -k test_ac4",
+      "evidence": "Outbox event HMAC-SHA256 verified with hmac.compare_digest"
+    },
+    {
+      "ac_id": "AC-5",
+      "title": "默认掩码、填写理由临时解敏不缓存前端、淘汰强制原因",
+      "status": "PASS",
+      "symbol": "frontend_antd/src/App.tsx + load_and_e2e/run_e2e_1806.mjs",
+      "command": "node load_and_e2e/run_e2e_1806.mjs",
+      "evidence": "Playwright asserts masked table, ephemeral reveal cleared on close, 0 plaintext in localStorage/sessionStorage"
+    },
+    {
+      "ac_id": "AC-6",
+      "title": "个人防截屏水印（姓名·工号·日期）与面试日程",
+      "status": "PASS",
+      "symbol": "frontend_antd/src/App.tsx::personal-watermark",
+      "command": "node load_and_e2e/run_e2e_1806.mjs",
+      "evidence": "workbench_1440px_watermark.png & workbench_drawer_1440px.png verified with personal watermark"
+    },
+    {
+      "ac_id": "AC-7",
+      "title": "OpenAPI 3.1、单测全绿、AntD 5 零报错构建与 VERIFICATION_RECORD",
+      "status": "PASS",
+      "symbol": "deploy/openapi.json + deploy/VERIFICATION_RECORD.json",
+      "command": "npm run build && pytest -v backend_fastapi/test_rider_1806.py",
+      "evidence": "mypy --strict 0, ruff 0, tsc --noEmit 0, live 50v5 + Playwright E2E all PASS"
+    }
+  ]
+}

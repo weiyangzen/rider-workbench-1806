@@ -1,0 +1,13 @@
+{
+  "base_url": "http://127.0.0.1:28060",
+  "station_id": "st_sh_pd_01",
+  "concurrent_requests": 50,
+  "initial_quota": 5,
+  "success_200": 5,
+  "conflict_409": 45,
+  "other_errors": 0,
+  "final_quota": 0,
+  "oversell_count": 0,
+  "elapsed_ms": 141.9,
+  "passed": true
+}
