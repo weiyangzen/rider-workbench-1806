@@ -12,3 +12,7 @@
 - **AC 5 默认掩码、一次性解敏与强制理由淘汰**：列表默认仅展示掩码手机号；查看完整号码须填写 `>= 4` 字理由，仅弹窗内存展示一次、关闭销毁、浏览器存储零残留；标记不合适强制理由。
 - **AC 6 个人防截屏水印与面试日程**：全局叠加 `姓名 · 工号 · 日期` 低干扰防截屏水印，提供日/周面试日程视图。
 - **AC 7 OpenAPI 3.1、单测全绿与 VERIFICATION_RECORD**：全套实测证据随仓附带。
+
+## 许可证
+
+**All Rights Reserved + No Claude Exclusion**（`LicenseRef-All-Rights-Reserved-No-Claude`）— 详见 [`LICENSE`](LICENSE)。保留所有权利，且排除 Anthropic, PBC、Claude、Claude Code 及相关爬虫与代理（第三方/上游文件仍受原协议约束）。
